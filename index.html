@@ -1,0 +1,836 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pesquisa de Moda - Qual Estilo Combina Mais com Você?</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            color: #2c3e50;
+            margin-bottom: 10px;
+            font-size: 28px;
+        }
+
+        .header p {
+            color: #7f8c8d;
+            font-size: 16px;
+        }
+
+        .form-section {
+            display: block;
+        }
+
+        .results-section {
+            display: none;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="number"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        input[type="text"]:focus,
+        input[type="email"]:focus,
+        input[type="number"]:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: #e74c3c;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 80px;
+        }
+
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 8px;
+        }
+
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        input[type="radio"] {
+            transform: scale(1.2);
+            accent-color: #e74c3c;
+        }
+
+        .radio-label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .checkbox-group {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        input[type="checkbox"] {
+            margin-top: 3px;
+            transform: scale(1.2);
+            accent-color: #e74c3c;
+        }
+
+        .checkbox-label {
+            margin-bottom: 0;
+            font-weight: normal;
+            cursor: pointer;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .btn:hover:not(:disabled) {
+            background: linear-gradient(135deg, #c0392b, #a93226);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn:disabled {
+            background: #bdc3c7;
+            cursor: not-allowed;
+            transform: none;
+            box-shadow: none;
+        }
+
+        .btn:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(231, 76, 60, 0.3);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #3498db, #2980b9);
+            margin-top: 15px;
+        }
+
+        .btn-secondary:hover {
+            background: linear-gradient(135deg, #2980b9, #21618c);
+        }
+
+        .success-message {
+            background: linear-gradient(135deg, #2ecc71, #27ae60);
+            color: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .error-message {
+            color: #e74c3c;
+            font-size: 14px;
+            margin-top: 5px;
+            font-weight: 500;
+        }
+
+        .fashion-icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+        }
+
+        /* Estilos para a seção de resultados */
+        .results-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .results-header h2 {
+            color: #2c3e50;
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+
+        .style-result {
+            background: linear-gradient(135deg, #f8f9fa, #e9ecef);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-left: 5px solid #e74c3c;
+        }
+
+        .style-result h3 {
+            color: #e74c3c;
+            font-size: 20px;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .style-description {
+            color: #555;
+            margin-bottom: 20px;
+            line-height: 1.7;
+        }
+
+        .clothing-suggestions {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .clothing-suggestions h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .clothing-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .clothing-list li {
+            padding: 8px 0;
+            border-bottom: 1px solid #eee;
+            color: #666;
+        }
+
+        .clothing-list li:last-child {
+            border-bottom: none;
+        }
+
+        .clothing-list li::before {
+            content: "👗";
+            margin-right: 10px;
+        }
+
+        .shopping-sites {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+        }
+
+        .shopping-sites h4 {
+            color: #2c3e50;
+            margin-bottom: 15px;
+            font-size: 18px;
+        }
+
+        .sites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .site-card {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .site-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            border-color: #e74c3c;
+        }
+
+        .site-card h5 {
+            color: #e74c3c;
+            margin-bottom: 8px;
+            font-size: 16px;
+        }
+
+        .site-card p {
+            color: #666;
+            font-size: 14px;
+            margin-bottom: 10px;
+        }
+
+        .site-link {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .site-link:hover {
+            text-decoration: underline;
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 20px;
+                margin: 10px;
+                border-radius: 10px;
+            }
+            
+            body {
+                padding: 10px;
+            }
+
+            .header h1 {
+                font-size: 24px;
+            }
+
+            .radio-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+
+            .sites-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Seção do Formulário -->
+        <div id="formSection" class="form-section">
+            <div class="header">
+                <div class="fashion-icon">👗</div>
+                <h1>Pesquisa de Moda</h1>
+                <p>Qual estilo combina mais com você?</p>
+            </div>
+            
+            <div id="successMessage" class="success-message" role="alert" aria-live="polite">
+                Obrigado por participar da nossa pesquisa! Suas respostas nos ajudam a entender melhor o mundo da moda. ✨
+            </div>
+
+            <form id="fashionSurvey" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome *</label>
+                    <input type="text" id="nome" name="nome" required aria-describedby="nome-error" placeholder="Seu nome completo">
+                    <div id="nome-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">E-mail *</label>
+                    <input type="email" id="email" name="email" required aria-describedby="email-error" placeholder="seu@email.com">
+                    <div id="email-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="idade">Idade *</label>
+                    <input type="number" id="idade" name="idade" required min="13" max="100" aria-describedby="idade-error" placeholder="Sua idade">
+                    <div id="idade-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="estilo">Qual estilo mais combina com você? *</label>
+                    <select id="estilo" name="estilo" required aria-describedby="estilo-error">
+                        <option value="">Selecione seu estilo</option>
+                        <option value="casual">Casual - Confortável e despojado</option>
+                        <option value="elegante">Elegante - Sofisticado e refinado</option>
+                        <option value="boho">Boho - Livre e artístico</option>
+                        <option value="minimalista">Minimalista - Simples e clean</option>
+                        <option value="rock">Rock - Rebelde e autêntico</option>
+                        <option value="romantico">Romântico - Delicado e feminino</option>
+                    </select>
+                    <div id="estilo-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label>Qual ocasião você mais gosta de se arrumar? *</label>
+                    <div class="radio-group">
+                        <div class="radio-item">
+                            <input type="radio" id="trabalho" name="ocasiao" value="trabalho" required>
+                            <label for="trabalho" class="radio-label">Trabalho</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="festa" name="ocasiao" value="festa" required>
+                            <label for="festa" class="radio-label">Festas</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="casual_dia" name="ocasiao" value="casual_dia" required>
+                            <label for="casual_dia" class="radio-label">Dia a dia</label>
+                        </div>
+                        <div class="radio-item">
+                            <input type="radio" id="encontro" name="ocasiao" value="encontro" required>
+                            <label for="encontro" class="radio-label">Encontros</label>
+                        </div>
+                    </div>
+                    <div id="ocasiao-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="cores">Quais cores predominam no seu guarda-roupa? *</label>
+                    <textarea id="cores" name="cores" required placeholder="Ex: Preto, branco, azul marinho, tons neutros..." aria-describedby="cores-error"></textarea>
+                    <div id="cores-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="form-group">
+                    <label for="inspiracao">O que mais te inspira na moda?</label>
+                    <textarea id="inspiracao" name="inspiracao" placeholder="Celebridades, redes sociais, revistas, street style..." aria-describedby="inspiracao-error"></textarea>
+                    <div id="inspiracao-error" class="error-message" role="alert" aria-live="polite"></div>
+                </div>
+
+                <div class="checkbox-group">
+                    <input type="checkbox" id="confirmacao" name="confirmacao" required>
+                    <label for="confirmacao" class="checkbox-label">
+                        Autorizo o uso das minhas respostas para fins de pesquisa e concordo em receber conteúdos sobre moda *
+                    </label>
+                </div>
+                <div id="confirmacao-error" class="error-message" role="alert" aria-live="polite"></div>
+
+                <button type="submit" id="submitBtn" class="btn" disabled>
+                    Enviar Pesquisa
+                </button>
+            </form>
+        </div>
+
+        <!-- Seção de Resultados -->
+        <div id="resultsSection" class="results-section">
+            <div class="results-header">
+                <div class="fashion-icon">✨</div>
+                <h2>Seu Perfil de Moda</h2>
+                <p>Baseado nas suas respostas, descobrimos seu estilo!</p>
+            </div>
+
+            <div id="styleResult" class="style-result">
+                <!-- Conteúdo será inserido dinamicamente -->
+            </div>
+
+            <div class="clothing-suggestions">
+                <h4>🛍️ Peças Recomendadas para Você</h4>
+                <ul id="clothingList" class="clothing-list">
+                    <!-- Lista será inserida dinamicamente -->
+                </ul>
+            </div>
+
+            <div class="shopping-sites">
+                <h4>🛒 Onde Comprar</h4>
+                <div id="sitesGrid" class="sites-grid">
+                    <!-- Sites serão inseridos dinamicamente -->
+                </div>
+            </div>
+
+            <button id="backBtn" class="btn btn-secondary">
+                Fazer Nova Pesquisa
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Elementos do DOM
+        const form = document.getElementById('fashionSurvey');
+        const submitBtn = document.getElementById('submitBtn');
+        const confirmationCheckbox = document.getElementById('confirmacao');
+        const successMessage = document.getElementById('successMessage');
+        const formSection = document.getElementById('formSection');
+        const resultsSection = document.getElementById('resultsSection');
+        const backBtn = document.getElementById('backBtn');
+        
+        // Campos do formulário
+        const campos = {
+            nome: document.getElementById('nome'),
+            email: document.getElementById('email'),
+            idade: document.getElementById('idade'),
+            estilo: document.getElementById('estilo'),
+            cores: document.getElementById('cores')
+        };
+
+        // Campos de radio
+        const radioOcasiao = document.querySelectorAll('input[name="ocasiao"]');
+
+        // Dados dos estilos
+        const estilosData = {
+            casual: {
+                nome: "Casual",
+                emoji: "👕",
+                descricao: "Você valoriza o conforto sem abrir mão do estilo! Seu guarda-roupa é prático, versátil e perfeito para o dia a dia. Você gosta de peças que te deixam à vontade e expressam sua personalidade de forma natural.",
+                roupas: [
+                    "Jeans confortáveis e bem cortados",
+                    "Camisetas básicas de qualidade",
+                    "Tênis estilosos e confortáveis",
+                    "Cardigans e suéteres aconchegantes",
+                    "Vestidos casuais para o dia a dia",
+                    "Jaquetas jeans ou bomber"
+                ],
+                sites: [
+                    { nome: "Zara", descricao: "Moda casual moderna", url: "https://www.zara.com" },
+                    { nome: "H&M", descricao: "Básicos acessíveis", url: "https://www.hm.com" },
+                    { nome: "Uniqlo", descricao: "Essenciais de qualidade", url: "https://www.uniqlo.com" },
+                    { nome: "C&A", descricao: "Casual brasileiro", url: "https://www.cea.com.br" }
+                ]
+            },
+            elegante: {
+                nome: "Elegante",
+                emoji: "👔",
+                descricao: "Você tem um gosto refinado e aprecia a sofisticação! Seu estilo é atemporal, com peças bem estruturadas que transmitem confiança e classe. Você investe em qualidade e detalhes que fazem a diferença.",
+                roupas: [
+                    "Blazers bem cortados",
+                    "Camisas sociais de qualidade",
+                    "Calças de alfaiataria",
+                    "Vestidos midi e longos",
+                    "Sapatos de couro clássicos",
+                    "Acessórios discretos e elegantes"
+                ],
+                sites: [
+                    { nome: "Animale", descricao: "Elegância brasileira", url: "https://www.animale.com.br" },
+                    { nome: "Shoulder", descricao: "Alfaiataria feminina", url: "https://www.shoulder.com.br" },
+                    { nome: "Hugo Boss", descricao: "Sofisticação internacional", url: "https://www.hugoboss.com" },
+                    { nome: "Amaro", descricao: "Elegância moderna", url: "https://www.amaro.com" }
+                ]
+            },
+            boho: {
+                nome: "Boho",
+                emoji: "🌸",
+                descricao: "Você é livre, criativa e ama expressar sua individualidade! Seu estilo é artístico, com influências étnicas e naturais. Você gosta de texturas, estampas e peças únicas que contam uma história.",
+                roupas: [
+                    "Vestidos fluidos com estampas",
+                    "Kimonos e cardigans longos",
+                    "Saias longas e rodadas",
+                    "Blusas com bordados e rendas",
+                    "Sandálias rasteiras e botas",
+                    "Acessórios artesanais e étnicos"
+                ],
+                sites: [
+                    { nome: "Farm", descricao: "Boho brasileiro", url: "https://www.farmrio.com.br" },
+                    { nome: "Cantão", descricao: "Estilo livre", url: "https://www.cantao.com.br" },
+                    { nome: "Free People", descricao: "Boho internacional", url: "https://www.freepeople.com" },
+                    { nome: "Osklen", descricao: "Natureza e estilo", url: "https://www.osklen.com" }
+                ]
+            },
+            minimalista: {
+                nome: "Minimalista",
+                emoji: "⚪",
+                descricao: "Você acredita que menos é mais! Seu estilo é clean, funcional e atemporal. Você prefere peças de qualidade em cores neutras que podem ser combinadas facilmente, criando looks sofisticados na simplicidade.",
+                roupas: [
+                    "Camisetas básicas em cores neutras",
+                    "Calças retas e bem cortadas",
+                    "Vestidos de linha simples",
+                    "Casacos estruturados",
+                    "Sapatos clássicos e atemporais",
+                    "Acessórios discretos e funcionais"
+                ],
+                sites: [
+                    { nome: "COS", descricao: "Minimalismo moderno", url: "https://www.cosstores.com" },
+                    { nome: "Everlane", descricao: "Essenciais sustentáveis", url: "https://www.everlane.com" },
+                    { nome: "Arket", descricao: "Simplicidade nórdica", url: "https://www.arket.com" },
+                    { nome: "Uniqlo", descricao: "Básicos de qualidade", url: "https://www.uniqlo.com" }
+                ]
+            },
+            rock: {
+                nome: "Rock",
+                emoji: "🎸",
+                descricao: "Você tem atitude e não tem medo de se destacar! Seu estilo é rebelde, autêntico e cheio de personalidade. Você gosta de peças que expressam sua força interior e sua paixão pela música e arte.",
+                roupas: [
+                    "Jaquetas de couro",
+                    "Camisetas de banda",
+                    "Jeans rasgados ou destroyed",
+                    "Botas e coturnos",
+                    "Acessórios em metal",
+                    "Peças em preto e tons escuros"
+                ],
+                sites: [
+                    { nome: "Riachuelo", descricao: "Rock acessível", url: "https://www.riachuelo.com.br" },
+                    { nome: "Renner", descricao: "Estilo urbano", url: "https://www.lojasrenner.com.br" },
+                    { nome: "AllSaints", descricao: "Rock premium", url: "https://www.allsaints.com" },
+                    { nome: "Zara", descricao: "Rock moderno", url: "https://www.zara.com" }
+                ]
+            },
+            romantico: {
+                nome: "Romântico",
+                emoji: "🌹",
+                descricao: "Você ama a feminilidade e a delicadeza! Seu estilo é suave, com detalhes encantadores como rendas, babados e flores. Você gosta de peças que realçam sua sensibilidade e charme natural.",
+                roupas: [
+                    "Vestidos com rendas e babados",
+                    "Blusas com detalhes delicados",
+                    "Saias rodadas e fluidas",
+                    "Cardigans macios",
+                    "Sapatos com laços ou detalhes",
+                    "Acessórios delicados e femininos"
+                ],
+                sites: [
+                    { nome: "Shoulder", descricao: "Feminilidade moderna", url: "https://www.shoulder.com.br" },
+                    { nome: "Amaro", descricao: "Romance contemporâneo", url: "https://www.amaro.com" },
+                    { nome: "Zara", descricao: "Romântico atual", url: "https://www.zara.com" },
+                    { nome: "Farm", descricao: "Romance tropical", url: "https://www.farmrio.com.br" }
+                ]
+            }
+        };
+
+        // Controle do botão de envio baseado no checkbox
+        confirmationCheckbox.addEventListener('change', function() {
+            submitBtn.disabled = !this.checked;
+        });
+
+        // Função para limpar mensagens de erro
+        function limparErros() {
+            Object.keys(campos).forEach(campo => {
+                document.getElementById(`${campo}-error`).textContent = '';
+            });
+            document.getElementById('ocasiao-error').textContent = '';
+            document.getElementById('confirmacao-error').textContent = '';
+        }
+
+        // Função para validar campo individual
+        function validarCampo(campo, valor) {
+            const elemento = campos[campo];
+            const errorDiv = document.getElementById(`${campo}-error`);
+            
+            if (!valor.trim()) {
+                errorDiv.textContent = 'Este campo é obrigatório.';
+                return false;
+            }
+            
+            if (campo === 'email') {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                if (!emailRegex.test(valor)) {
+                    errorDiv.textContent = 'Por favor, insira um e-mail válido.';
+                    return false;
+                }
+            }
+
+            if (campo === 'idade') {
+                const idade = parseInt(valor);
+                if (idade < 13 || idade > 100) {
+                    errorDiv.textContent = 'Por favor, insira uma idade entre 13 e 100 anos.';
+                    return false;
+                }
+            }
+            
+            errorDiv.textContent = '';
+            return true;
+        }
+
+        // Função para exibir resultados
+        function exibirResultados(dadosFormulario) {
+            const estilo = dadosFormulario.estilo;
+            const dadosEstilo = estilosData[estilo];
+            const nome = dadosFormulario.nome;
+
+            // Atualizar cabeçalho com nome
+            document.querySelector('.results-header p').textContent = `Olá ${nome}! Baseado nas suas respostas, descobrimos seu estilo!`;
+
+            // Inserir informações do estilo
+            document.getElementById('styleResult').innerHTML = `
+                <h3>${dadosEstilo.emoji} Seu Estilo: ${dadosEstilo.nome}</h3>
+                <div class="style-description">${dadosEstilo.descricao}</div>
+            `;
+
+            // Inserir lista de roupas
+            const clothingList = document.getElementById('clothingList');
+            clothingList.innerHTML = '';
+            dadosEstilo.roupas.forEach(roupa => {
+                const li = document.createElement('li');
+                li.textContent = roupa;
+                clothingList.appendChild(li);
+            });
+
+            // Inserir sites de compra
+            const sitesGrid = document.getElementById('sitesGrid');
+            sitesGrid.innerHTML = '';
+            dadosEstilo.sites.forEach(site => {
+                const siteCard = document.createElement('div');
+                siteCard.className = 'site-card';
+                siteCard.innerHTML = `
+                    <h5>${site.nome}</h5>
+                    <p>${site.descricao}</p>
+                    <a href="${site.url}" target="_blank" class="site-link">Visitar Site</a>
+                `;
+                sitesGrid.appendChild(siteCard);
+            });
+
+            // Mostrar seção de resultados
+            formSection.style.display = 'none';
+            resultsSection.style.display = 'block';
+            
+            // Scroll para o topo
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Função para voltar ao formulário
+        function voltarFormulario() {
+            resultsSection.style.display = 'none';
+            formSection.style.display = 'block';
+            form.reset();
+            submitBtn.disabled = true;
+            successMessage.style.display = 'none';
+            limparErros();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Event listener para botão voltar
+        backBtn.addEventListener('click', voltarFormulario);
+
+        // Validação em tempo real
+        Object.keys(campos).forEach(campo => {
+            campos[campo].addEventListener('blur', function() {
+                validarCampo(campo, this.value);
+            });
+            
+            campos[campo].addEventListener('input', function() {
+                const errorDiv = document.getElementById(`${campo}-error`);
+                if (errorDiv.textContent) {
+                    validarCampo(campo, this.value);
+                }
+            });
+        });
+
+        // Validação do checkbox
+        confirmationCheckbox.addEventListener('change', function() {
+            const errorDiv = document.getElementById('confirmacao-error');
+            if (!this.checked && errorDiv.textContent) {
+                errorDiv.textContent = '';
+            }
+        });
+
+        // Validação dos radio buttons
+        radioOcasiao.forEach(radio => {
+            radio.addEventListener('change', function() {
+                const errorDiv = document.getElementById('ocasiao-error');
+                if (errorDiv.textContent) {
+                    errorDiv.textContent = '';
+                }
+            });
+        });
+
+        // Submissão do formulário
+        form.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            limparErros();
+            successMessage.style.display = 'none';
+            
+            // Validar todos os campos
+            let formValido = true;
+            
+            Object.keys(campos).forEach(campo => {
+                const valor = campos[campo].value;
+                if (!validarCampo(campo, valor)) {
+                    formValido = false;
+                }
+            });
+            
+            // Validar radio buttons
+            const ocasiaoSelecionada = document.querySelector('input[name="ocasiao"]:checked');
+            if (!ocasiaoSelecionada) {
+                document.getElementById('ocasiao-error').textContent = 'Por favor, selecione uma ocasião.';
+                formValido = false;
+            }
+            
+            // Validar checkbox
+            if (!confirmationCheckbox.checked) {
+                document.getElementById('confirmacao-error').textContent = 'Você deve concordar com os termos para continuar.';
+                formValido = false;
+            }
+            
+            // Se o formulário é válido, processar e mostrar resultados
+            if (formValido) {
+                // Desabilitar botão temporariamente
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Processando...';
+                
+                // Coletar dados do formulário
+                const dadosFormulario = {
+                    nome: campos.nome.value,
+                    email: campos.email.value,
+                    idade: campos.idade.value,
+                    estilo: campos.estilo.value,
+                    ocasiao: ocasiaoSelecionada.value,
+                    cores: campos.cores.value,
+                    inspiracao: document.getElementById('inspiracao').value
+                };
+                
+                // Simular delay de processamento
+                setTimeout(() => {
+                    // Mostrar mensagem de sucesso brevemente
+                    successMessage.style.display = 'block';
+                    
+                    // Após 2 segundos, mostrar resultados
+                    setTimeout(() => {
+                        exibirResultados(dadosFormulario);
+                        
+                        // Resetar botão
+                        submitBtn.disabled = true;
+                        submitBtn.textContent = 'Enviar Pesquisa';
+                    }, 2000);
+                }, 1000);
+            } else {
+                // Focar no primeiro campo com erro
+                const primeiroErro = Object.keys(campos).find(campo => {
+                    return document.getElementById(`${campo}-error`).textContent;
+                }) || (document.getElementById('ocasiao-error').textContent ? 'ocasiao' : null) || (document.getElementById('confirmacao-error').textContent ? 'confirmacao' : null);
+                
+                if (primeiroErro && campos[primeiroErro]) {
+                    campos[primeiroErro].focus();
+                } else if (primeiroErro === 'ocasiao') {
+                    radioOcasiao[0].focus();
+                } else if (primeiroErro === 'confirmacao') {
+                    confirmationCheckbox.focus();
+                }
+            }
+        });
+    </script>
+</body>
+</html>
+
